@@ -60,6 +60,7 @@ void OrderCommandService::create(
 
 
 std::vector<const Order*> OrderQueryService::filter(const IOrderCriterion& criterion, const std::string& parameter) const{
+    criterion.validate_parameter(parameter);
     std::vector<const Order*> orders = get_all();
     std::vector<const Order*> result;
     std::copy_if(
@@ -73,6 +74,7 @@ std::vector<const Order*> OrderQueryService::filter(const IOrderCriterion& crite
 }
 
 std::size_t OrderQueryService::count(const IOrderCriterion& criterion, const std::string& parameter) const{
+    criterion.validate_parameter(parameter);
     std::vector<const Order*> orders = get_all();
     std::size_t count = std::count_if(
         orders.begin(),
